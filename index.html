@@ -108,6 +108,34 @@ input:focus{box-shadow:0 0 32px #ff8a5c80}
 section.block{padding:64px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hero{min-height:0;padding:128px 0 32px}
+.bg{position:absolute;left:50%;top:0;width:1200px;height:1000px;margin-left:-600px;z-index:-1;pointer-events:none}
+.bg .b{animation:float 9s cubic-bezier(.45,0,.55,1) infinite alternate}
+.bg .b.\32 {animation-duration:12s;animation-direction:alternate-reverse}
+.bg .b.\33 {animation-duration:7s}
+@keyframes float{to{transform:translate(18px,-28px)}}
+.hero .steps{width:100%;max-width:760px;margin-top:40px;gap:12px}
+.hero .steps>div{padding:16px}
+.hero .steps span{width:32px;height:32px;margin-bottom:12px;background:#ffffff1f}
+.hero .steps h3{font-size:16px;line-height:24px;margin-bottom:4px}
+.hero .steps p{font-size:14px;line-height:20px;color:#c4c4c4}
+#app{margin-top:24px}
+nav,.composer,.hero .steps>div,#progress,details{background:linear-gradient(135deg,#ffffff1c,#ffffff08);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid #ffffff26;box-shadow:inset 0 1px 0 #ffffff33,0 16px 40px #0006}
+.composer:focus-within{box-shadow:inset 0 1px 0 #ffffff33,0 0 32px #ff8a5c80}
+#go,nav .btn,.end .btn{background:linear-gradient(135deg,#ffc98a,#ff6a3d);color:#1d0b04;box-shadow:inset 0 1px 0 #fff8,0 4px 20px #ff6a3d55}
+nav,.composer{background-color:#08060c8c}
+#go{padding:8px 32px}
+.tagline{max-width:none;font-size:36px;line-height:48px;text-wrap:balance}
+ul{max-height:320px}
+li{content-visibility:auto;contain-intrinsic-size:auto 36px;align-items:center}
+li em svg{width:18px;height:18px;margin-left:8px;vertical-align:-4px}
+li em circle{fill:#22c55e;transform-origin:center;animation:pop .4s cubic-bezier(.22,1.6,.36,1) both}
+li em path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;animation:draw .35s .2s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(max-width:720px){.hero{padding-top:104px}.hero .steps>div{display:grid;grid-template-columns:32px 1fr;column-gap:12px;text-align:left}.hero .steps span{grid-row:span 2;margin:0}.composer{background:none;background-color:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}input{border:1px solid #ffffff26;background:#ffffff14}.tagline{font-size:30px;line-height:36px}}
+@media(prefers-reduced-motion:reduce){.bg .b,li em circle,li em path{animation:none}li em path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -116,17 +144,23 @@ section.block{padding:64px 0}
 <nav aria-label="Main">
   <a href="./" aria-label="nozip home"><b class="logo">n<svg class="o" viewBox="-36 -36 472 472" aria-hidden="true"><defs><linearGradient id="n1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="400"><stop offset="0" stop-color="#ffb347"/><stop offset=".35" stop-color="#ff4d2e"/><stop offset=".75" stop-color="#5b6bff"/><stop offset="1" stop-color="#bfe4ff"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 200 200" to="360 200 200" dur="3s" repeatCount="indefinite"/></linearGradient></defs><path d="M205 14C300 8 386 80 388 185S330 385 210 388 20 318 14 215 110 20 205 14Z" fill="none" stroke="url(#n1)" stroke-width="72"/></svg>zip</b></a>
   <div class="links"><a href="#how">How it works</a><a href="#faq">Questions</a></div>
-  <a class="btn" href="#url">Download folder</a>
+  <a class="btn" href="#url">Download</a>
 </nav>
 <main class="wrap">
   <header class="hero">
-    <svg class="blob" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".28" stop-color="#ff4d2e"/><stop offset=".5" stop-color="#140c24"/><stop offset=".78" stop-color="#5b6bff"/><stop offset="1" stop-color="#bfe4ff"/></linearGradient><clipPath id="c"><path d="M205 14C300 8 386 80 388 185S330 385 210 388 20 318 14 215 110 20 205 14Z"/></clipPath><filter id="f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter></defs><g clip-path="url(#c)"><path d="M205 14C300 8 386 80 388 185S330 385 210 388 20 318 14 215 110 20 205 14Z" fill="none" stroke="url(#g)" stroke-width="28" filter="url(#f)"/></g><path d="M205 14C300 8 386 80 388 185S330 385 210 388 20 318 14 215 110 20 205 14Z" fill="none" stroke="url(#g)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="bg" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter><g class="b 1"><clipPath id="c1"><path d="M330 90C470-20 640 110 800 90S1010 220 890 330 700 300 590 410 320 450 300 320 230 170 330 90Z"/></clipPath><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(0 .5 .5)"><stop offset="0" stop-color="#ffb347"/><stop offset=".25" stop-color="#ff4d2e"/><stop offset=".5" stop-color="#2a0f2e"/><stop offset=".75" stop-color="#4f5dff"/><stop offset="1" stop-color="#cfe9ff"/></linearGradient><path d="M330 90C470-20 640 110 800 90S1010 220 890 330 700 300 590 410 320 450 300 320 230 170 330 90Z" fill="#07060c" opacity=".55"/><g clip-path="url(#c1)" fill="none" stroke="url(#g1)"><path d="M330 90C470-20 640 110 800 90S1010 220 890 330 700 300 590 410 320 450 300 320 230 170 330 90Z" stroke-width="66" filter="url(#soft)"/><path d="M420 140C520 230 640 150 720 250" stroke-width="34" stroke-linecap="round" opacity=".75" filter="url(#soft)"/></g><path d="M330 90C470-20 640 110 800 90S1010 220 890 330 700 300 590 410 320 450 300 320 230 170 330 90Z" fill="none" stroke="url(#g1)" stroke-width="1.5"/></g><g class="b 2"><clipPath id="c2"><path d="M360 560C480 450 620 570 780 550S1010 700 880 840 640 850 520 940 250 880 270 740 260 650 360 560Z"/></clipPath><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(55 .5 .5)"><stop offset="0" stop-color="#ffb347"/><stop offset=".25" stop-color="#ff4d2e"/><stop offset=".5" stop-color="#2a0f2e"/><stop offset=".75" stop-color="#4f5dff"/><stop offset="1" stop-color="#cfe9ff"/></linearGradient><path d="M360 560C480 450 620 570 780 550S1010 700 880 840 640 850 520 940 250 880 270 740 260 650 360 560Z" fill="#07060c" opacity=".55"/><g clip-path="url(#c2)" fill="none" stroke="url(#g2)"><path d="M360 560C480 450 620 570 780 550S1010 700 880 840 640 850 520 940 250 880 270 740 260 650 360 560Z" stroke-width="74" filter="url(#soft)"/><path d="M700 610C820 640 880 720 820 790" stroke-width="34" stroke-linecap="round" opacity=".75" filter="url(#soft)"/></g><path d="M360 560C480 450 620 570 780 550S1010 700 880 840 640 850 520 940 250 880 270 740 260 650 360 560Z" fill="none" stroke="url(#g2)" stroke-width="1.5"/></g><g class="b 3"><clipPath id="c3"><path d="M1040 330C1100 270 1200 300 1180 400S1120 470 1050 500 960 440 990 400 1000 370 1040 330Z"/></clipPath><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(120 .5 .5)"><stop offset="0" stop-color="#ffb347"/><stop offset=".25" stop-color="#ff4d2e"/><stop offset=".5" stop-color="#2a0f2e"/><stop offset=".75" stop-color="#4f5dff"/><stop offset="1" stop-color="#cfe9ff"/></linearGradient><path d="M1040 330C1100 270 1200 300 1180 400S1120 470 1050 500 960 440 990 400 1000 370 1040 330Z" fill="#07060c" opacity=".55"/><g clip-path="url(#c3)" fill="none" stroke="url(#g3)"><path d="M1040 330C1100 270 1200 300 1180 400S1120 470 1050 500 960 440 990 400 1000 370 1040 330Z" stroke-width="40" filter="url(#soft)"/><path d="M1060 370C1110 350 1150 380 1130 430" stroke-width="34" stroke-linecap="round" opacity=".75" filter="url(#soft)"/></g><path d="M1040 330C1100 270 1200 300 1180 400S1120 470 1050 500 960 440 990 400 1000 370 1040 330Z" fill="none" stroke="url(#g3)" stroke-width="1.5"/></g><g class="b 4"><clipPath id="c4"><path d="M70 520C130 470 230 510 210 590S170 660 110 680 10 650 30 590 30 550 70 520Z"/></clipPath><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(200 .5 .5)"><stop offset="0" stop-color="#ffb347"/><stop offset=".25" stop-color="#ff4d2e"/><stop offset=".5" stop-color="#2a0f2e"/><stop offset=".75" stop-color="#4f5dff"/><stop offset="1" stop-color="#cfe9ff"/></linearGradient><path d="M70 520C130 470 230 510 210 590S170 660 110 680 10 650 30 590 30 550 70 520Z" fill="#07060c" opacity=".55"/><g clip-path="url(#c4)" fill="none" stroke="url(#g4)"><path d="M70 520C130 470 230 510 210 590S170 660 110 680 10 650 30 590 30 550 70 520Z" stroke-width="36" filter="url(#soft)"/><path d="M80 560C120 540 170 560 160 610" stroke-width="34" stroke-linecap="round" opacity=".75" filter="url(#soft)"/></g><path d="M70 520C130 470 230 510 210 590S170 660 110 680 10 650 30 590 30 550 70 520Z" fill="none" stroke="url(#g4)" stroke-width="1.5"/></g></svg>
     <h1>Skip the 2GB queue</h1>
     <p class="sub">Save a whole Google Drive folder straight to your laptop or Android phone.</p>
+    <h2 class="sr">How it works</h2>
+    <div class="steps" id="how">
+      <div><span>1</span><h3>Paste the link</h3><p>Use any folder or file your Google account can open.</p></div>
+      <div><span>2</span><h3>Sign in with Google</h3><p>nozip can view your files. It cannot edit or delete them.</p></div>
+      <div><span>3</span><h3>Choose where to save</h3><p>Make a new folder inside Downloads.</p></div>
+    </div>
     <section id="app" aria-label="Download">
       <div class="composer">
         <svg class="o" viewBox="-36 -36 472 472" aria-hidden="true"><defs><linearGradient id="n4" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="400"><stop offset="0" stop-color="#ffb347"/><stop offset=".35" stop-color="#ff4d2e"/><stop offset=".75" stop-color="#5b6bff"/><stop offset="1" stop-color="#bfe4ff"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 200 200" to="360 200 200" dur="3s" repeatCount="indefinite"/></linearGradient></defs><path d="M205 14C300 8 386 80 388 185S330 385 210 388 20 318 14 215 110 20 205 14Z" fill="none" stroke="url(#n4)" stroke-width="72"/></svg><input id="url" placeholder="Paste your Drive link" aria-label="Google Drive link" autocomplete="off">
-        <button id="go">Download folder</button>
+        <button id="go">Download</button>
       </div>
       <p class="proof">Free to use. View only access. Nothing stored by us.</p>
       <p id="note" role="status"></p>
@@ -141,16 +175,8 @@ section.block{padding:64px 0}
     </section>
   </header>
 
-  <section class="block" id="how">
-    <h2>How it works</h2>
-    <div class="steps">
-      <div><span>1</span><h3>Paste the link</h3><p>Use any folder or file your Google account can open.</p></div>
-      <div><span>2</span><h3>Sign in with Google</h3><p>nozip can view your files. It cannot edit or delete them.</p></div>
-      <div><span>3</span><h3>Choose where to save</h3><p>Make a new folder inside Downloads.</p></div>
-    </div>
-  </section>
 
-  <section class="block"><p class="tagline">Your client’s folders, saved just as they are. No unzipping and no rearranging.</p></section>
+  <section class="block"><p class="tagline">Your client’s folders, saved just as they are.<br>No unzipping and no rearranging.</p></section>
 
   <section class="block faq" id="faq">
     <h2>Questions</h2>
@@ -164,7 +190,7 @@ section.block{padding:64px 0}
 
   <section class="block end">
     <h2>Got a Drive link?</h2>
-    <a class="btn" href="#url" style="padding:8px 24px">Download folder</a>
+    <a class="btn" href="#url" style="padding:8px 24px">Download</a>
   </section>
 
   <footer><span class="logo" role="img" aria-label="nozip">n<svg class="o" viewBox="-36 -36 472 472" aria-hidden="true"><defs><linearGradient id="n2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="400"><stop offset="0" stop-color="#ffb347"/><stop offset=".35" stop-color="#ff4d2e"/><stop offset=".75" stop-color="#5b6bff"/><stop offset="1" stop-color="#bfe4ff"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 200 200" to="360 200 200" dur="3s" repeatCount="indefinite"/></linearGradient></defs><path d="M205 14C300 8 386 80 388 185S330 385 210 388 20 318 14 215 110 20 205 14Z" fill="none" stroke="url(#n2)" stroke-width="72"/></svg>zip</span><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/forgettinglikezoro/nozip">Code</a></div></footer>
@@ -175,7 +201,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
 addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('done'), 900));
 (() => {
   const p = document.querySelector('.tagline');
-  p.innerHTML = p.textContent.split(' ').map(w => '<span>' + w + '</span>').join(' ');
+  p.innerHTML = p.innerHTML.split('<br>').map(l => l.split(' ').map(w => '<span>' + w + '</span>').join(' ')).join('<br>');
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('on'); io.unobserve(e.target) }
   }), { rootMargin: '0px 0px -40% 0px' });
@@ -190,6 +216,9 @@ const API = 'https://www.googleapis.com/drive/v3/files';
 const FOLDER = 'application/vnd.google-apps.folder';
 const SHORTCUT = 'application/vnd.google-apps.shortcut';
 const PARALLEL = 3;
+// A browser API key, limited to this site and the Drive API. Empty means always sign in.
+const API_KEY = '';
+let useKey = false, keyBlocked = false;
 const $ = id => document.getElementById(id);
 
 let token = '', expires = 0, abort = null, waiting = null;
@@ -225,10 +254,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function drive(url, { headers = {}, signal } = {}, keys = []){
   for (let tries = 0; ; tries++) {
-    await freshToken();
-    const h = { ...headers, Authorization: 'Bearer ' + token };
+    if (!useKey) await freshToken();
+    const h = useKey ? { ...headers } : { ...headers, Authorization: 'Bearer ' + token };
     if (keys.length) h['X-Goog-Drive-Resource-Keys'] = keys.join(',');
-    const res = await fetch(url, { headers: h, signal: signal || abort.signal });
+    const res = await fetch(useKey ? url + '&key=' + API_KEY : url, { headers: h, signal: signal || abort.signal });
     if (res.ok) return res;
     if (res.status === 401 && tries < 3) { expires = 0; continue }
     const body = await res.json().catch(() => ({}));
@@ -241,6 +270,7 @@ async function drive(url, { headers = {}, signal } = {}, keys = []){
          : reason === 'cannotDownloadFile' ? 'the owner has disabled downloads'
          : body.error?.message
     }[res.status];
+    if (useKey && res.status === 403 && !/downloadQuota|cannotDownload/.test(reason)) { keyBlocked = true; const e = new Error('google blocked this without sign in. run again to sign in'); e.final = true; throw e }
     const err = new Error(nice || body.error?.message || 'error ' + res.status);
     err.final = true; throw err;
   }
@@ -340,7 +370,7 @@ async function download(file, root, add){
       const before = got;
       try {
         abort.signal.throwIfAborted();
-        await freshToken(); alive();
+        if (!useKey) await freshToken(); alive();
         const res = await drive(`${API}/${file.id}?alt=media&supportsAllDrives=true`,
           { headers: got ? { Range: `bytes=${got}-` } : {}, signal: ctl.signal }, file.keys);
         if (got && res.status !== 206) { await out.truncate(0); await out.seek(0); add(-got); got = 0 }
@@ -382,6 +412,11 @@ function row(name, note, bad){
   li.append(b, em); $('list').prepend(li); return em;
 }
 
+function tick_(em, text){
+  em.textContent = text;
+  em.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 20 20" role="img" aria-label="saved"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5"/></svg>');
+}
+
 async function run(){
   const { id, key } = parseLink($('url').value);
   $('progress').hidden = false; $('list').textContent = ''; $('meta').textContent = ''; $('fill').style.width = '0';
@@ -392,9 +427,15 @@ async function run(){
   $('go').disabled = true;
   try {
     // sign in first: both this and the folder picker need a fresh click
-    if (Date.now() >= expires) {
+    const keys = key ? [`${id}/${key}`] : [];
+    useKey = false;
+    if (API_KEY && !keyBlocked && Date.now() >= expires) {
+      say('Checking the link…'); useKey = true; abort = new AbortController();
+      try { await getMeta(id, keys) } catch { useKey = false }
+    }
+    if (!useKey && Date.now() >= expires) {
       say('signing in…'); await signIn();
-      if (!navigator.userActivation?.isActive) return say('Signed in. Click Download folder again, then make a new folder to save into.');
+      if (!navigator.userActivation?.isActive) return say('Signed in. Click Download again, then make a new folder to save into.');
     }
     say('Make a new folder and pick that one. Chrome blocks Downloads itself.');
     const root = await showDirectoryPicker({ mode: 'readwrite', id: 'nozip', startIn: 'downloads' });
@@ -405,7 +446,6 @@ async function run(){
     lock = await navigator.wakeLock?.request('screen').catch(() => null);
 
     say('reading folder…');
-    const keys = key ? [`${id}/${key}`] : [];
     const top = await getMeta(id, keys);
     top.name = safeName(top.name);
     const files = [], skipped = [];
@@ -433,7 +473,7 @@ async function run(){
           const result = await download(f, root, n => { mine += n; add(n); fresh += n });
           if (result.had) fresh -= mine;
           em.previousSibling.textContent = result.name;
-          em.textContent = result.had ? 'already there ✓' : fmt(f.size) + ' ✓';
+          tick_(em, result.had ? 'already there' : fmt(f.size));
           count++; say(`downloading ${count}/${files.length}`);
         } catch (e) {
           if (abort.signal.aborted) { em.textContent = 'stopped'; return }
@@ -443,6 +483,8 @@ async function run(){
       }
     }));
     paint();
+    $('list').querySelectorAll('li.bad').forEach(li => $('list').prepend(li));
+    if (useKey) $('meta').textContent += ' · no sign in, so only files shared with anyone are saved';
     if (abort.signal.aborted) say('stopped. run again and finished files get skipped');
     else if (failed || skipped.length) say(`${count} saved, ${failed + skipped.length} to check ↓`);
     else say(files.length ? `all ${count} files saved ✨` : 'that folder is empty');
@@ -461,6 +503,7 @@ $('stop').onclick = () => abort.abort();
 if (!window.showDirectoryPicker) {
   $('note').textContent = 'This browser cannot save folders. Use Chrome on Android, or Chrome or Edge on a laptop.';
 }
+if (API_KEY) document.querySelectorAll('.steps h3')[1].textContent = 'Sign in if asked';
 </script>
 </body>
 </html>
