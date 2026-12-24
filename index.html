@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nozip · skip the 2GB queue</title>
-<meta name="description" content="Save a whole Google Drive folder straight to your laptop or Android phone. No zips, no 2GB splits. Free.">
+<meta name="description" content="Save a whole Google Drive folder straight to your laptop or Android phone. One zip, no 2GB parts. Free.">
 <link rel="canonical" href="https://nozip.netlify.app/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ffc02e'/><stop offset='.4' stop-color='%23ff6a0d'/><stop offset='1' stop-color='%23c4230f'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='%23000'/><circle cx='16' cy='16' r='9' fill='none' stroke='url(%23g)' stroke-width='6'/></svg>">
 <meta property="og:type" content="website">
@@ -170,6 +170,10 @@ li em path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-li
 nav,.composer,.hero .steps>div,details,button.ghost{background:linear-gradient(160deg,#ffffff14,#ffffff05 45%,#ffffff0f);background-color:#0a060440;border:0;-webkit-backdrop-filter:blur(10px) saturate(180%);backdrop-filter:blur(10px) saturate(180%);box-shadow:inset 1px 1.5px 1px -.5px #ffffffb3,inset -1px -1.5px 1px -.5px #ffffff73,inset 0 0 14px #ffffff1f,0 12px 32px #0007}
 .composer:focus-within{box-shadow:inset 1px 1.5px 1px -.5px #ffffffd9,inset -1px -1.5px 1px -.5px #ffffff99,inset 0 0 18px #ffb34759,0 0 32px #ff8a5c66}
 @media(max-width:720px){.composer,.composer:focus-within{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none!important}input#url{box-shadow:inset 1px 1.5px 1px -.5px #ffffffb3,inset -1px -1.5px 1px -.5px #ffffff73;background:#0008;border:0}}
+#save{display:flex;gap:1px;align-items:center;background:#130a06;color:#fff;font-size:20px;box-shadow:inset 0 1px 1px #ffffffb3,inset 0 -2px 6px #ffffff40,0 4px 24px #ff6a0d66}
+#save .o{width:.66em;height:.66em;margin:.1em 0 0}
+#folder{display:flex;margin:12px auto 0}
+#progress #folder{margin-top:12px}
 </style>
 </head>
 <body>
@@ -189,7 +193,7 @@ nav,.composer,.hero .steps>div,details,button.ghost{background:linear-gradient(1
     <div class="steps" id="how">
       <div><span>1</span><h3>Paste the link</h3><p>Use any folder or file your Google account can open.</p></div>
       <div><span>2</span><h3>Sign in with Google</h3><p>nozip can view your files. It cannot edit or delete them.</p></div>
-      <div><span>3</span><h3>Pick and save</h3><p>Keep all or some, then make a new folder.</p></div>
+      <div><span>3</span><h3>Pick and save</h3><p>Get one zip in Downloads, or save into a folder.</p></div>
     </div>
     <section id="app" aria-label="Download">
       <div class="composer">
@@ -205,7 +209,8 @@ nav,.composer,.hero .steps>div,details,button.ghost{background:linear-gradient(1
         <div id="pick" hidden>
           <label class="all"><input type="checkbox" id="all"><span>Select all</span><em id="sum"></em></label>
           <ul id="choose"></ul>
-          <button id="save">Save</button>
+          <button id="save" aria-label="Download as one zip"><svg class="o" viewBox="-36 -36 472 472" aria-hidden="true"><path d="M205 14C300 8 386 80 388 185S330 385 210 388 20 318 14 215 110 20 205 14Z" fill="none" stroke="url(#n4)" stroke-width="72"/></svg>ne zip</button>
+          <button id="folder" class="ghost">Save into a folder</button>
         </div>
         <div class="bar" id="bar" hidden><i id="fill"></i></div>
         <p class="meta" id="meta"></p>
@@ -216,7 +221,7 @@ nav,.composer,.hero .steps>div,details,button.ghost{background:linear-gradient(1
   </header>
 
 
-  <section class="block"><p class="tagline">Your client’s folders, saved just as they are.<br>No unzipping and no rearranging.</p></section>
+  <section class="block"><p class="tagline">Your client’s folders, saved just as they are.<br>No 2GB parts and no rearranging.</p></section>
 
   <section class="block faq" id="faq">
     <h2>Questions</h2>
@@ -550,7 +555,7 @@ function sync(){
   const sel = checked(), n = sel.length;
   $('all').checked = n === scan.files.length; $('all').indeterminate = n > 0 && n < scan.files.length;
   $('sum').textContent = `${n} of ${scan.files.length} · ${fmt(sel.reduce((s, f) => s + f.size, 0))}`;
-  $('save').disabled = !n; $('save').textContent = n ? `Save ${n} ${n === 1 ? 'file' : 'files'}` : 'Pick at least one file';
+  $('save').disabled = $('folder').disabled = !n;
   scan.groups.forEach(g => {
     if (!g.box) return;
     const on = g.files.filter(f => f.on).length;
@@ -596,7 +601,7 @@ async function run(){
   const { id, key } = parseLink($('url').value);
   reset(); $('progress').hidden = false;
   if (!id) return say('that doesn’t look like a drive link');
-  if (!window.showDirectoryPicker) return say('open this in chrome on android, or chrome or edge on a laptop');
+  $('folder').hidden = !window.showDirectoryPicker;
 
   $('go').disabled = true;
   try {
@@ -618,7 +623,7 @@ async function run(){
     await walk(top, [], keys, files, skipped, new Set());
     skipped.forEach(([n, why]) => row(n, why, true));
     if (!files.length) return say(skipped.length ? 'Nothing here can be downloaded' : 'That folder is empty');
-    scan = { files, skipped };
+    scan = { files, skipped, title: top.name.replace(/\.[a-z0-9]{2,4}$/i, '') || 'nozip' };
     say('Choose what to save'); showChoices();
   } catch (e) {
     say(abort.signal.aborted ? 'Stopped' : e.message);
@@ -627,7 +632,190 @@ async function run(){
   }
 }
 
-// step two: pick a folder (needs its own click) and save the chosen files
+// ---- one zip, written as it downloads (stored, not compressed; zip64 when big) ----
+const CRC = Array.from({ length: 8 }, () => new Uint32Array(256));
+for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; CRC[0][n] = c }
+for (let t = 1; t < 8; t++) for (let n = 0; n < 256; n++) CRC[t][n] = CRC[0][CRC[t - 1][n] & 255] ^ (CRC[t - 1][n] >>> 8);
+function crc32(crc, b){
+  const [a, c, d, e, f, g, h, i] = CRC; let x = ~crc, p = 0;
+  for (const end = b.length - 7; p < end; p += 8) {
+    x ^= b[p] | b[p + 1] << 8 | b[p + 2] << 16 | b[p + 3] << 24;
+    x = i[x & 255] ^ h[x >>> 8 & 255] ^ g[x >>> 16 & 255] ^ f[x >>> 24] ^ e[b[p + 4]] ^ d[b[p + 5]] ^ c[b[p + 6]] ^ a[b[p + 7]];
+  }
+  while (p < b.length) x = a[(x ^ b[p++]) & 255] ^ (x >>> 8);
+  return ~x >>> 0;
+}
+const BIG = 0xffffffff;
+// numbers are [value, bytes] pairs, little endian
+function pack(fields, tail){
+  const len = fields.reduce((s, f) => s + f[1], 0), out = new Uint8Array(len + (tail?.length || 0));
+  let p = 0;
+  for (let [v, n] of fields) for (; n; n--) { out[p++] = v % 256; v = Math.floor(v / 256) }
+  if (tail) out.set(tail, p);
+  return out;
+}
+function zipper(write){
+  const done = []; let at = 0;
+  const d = new Date(), time = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1,
+        date = (d.getFullYear() - 1980) << 9 | (d.getMonth() + 1) << 5 | d.getDate();
+  const put = async b => { await write(b); at += b.length };
+  return {
+    async file(path, size){
+      const name = new TextEncoder().encode(path), big = size >= BIG, offset = at;
+      const extra = big ? pack([[1, 2], [16, 2], [0, 8], [0, 8]]) : new Uint8Array(0);
+      await put(pack([[0x04034b50, 4], [big ? 45 : 20, 2], [0x808, 2], [0, 2], [time, 2], [date, 2], [0, 4],
+        [big ? BIG : 0, 4], [big ? BIG : 0, 4], [name.length, 2], [extra.length, 2]], new Uint8Array([...name, ...extra])));
+      let crc = 0, got = 0;
+      return {
+        async data(b){ crc = crc32(crc, b); got += b.length; await put(b) },
+        async end(){
+          const n = big ? 8 : 4;
+          await put(pack([[0x08074b50, 4], [crc, 4], [got, n], [got, n]]));
+          done.push({ name, crc, size: got, offset, big });
+        }
+      };
+    },
+    async close(){
+      const start = at;
+      for (const f of done) {
+        const more = [];
+        if (f.size >= BIG || f.big) more.push([f.size, 8], [f.size, 8]);
+        if (f.offset >= BIG) more.push([f.offset, 8]);
+        const bytes = more.length * 8, extra = bytes ? pack([[1, 2], [bytes, 2], ...more]) : new Uint8Array(0);
+        const big = f.size >= BIG || f.big;
+        await put(pack([[0x02014b50, 4], [45, 2], [bytes ? 45 : 20, 2], [0x808, 2], [0, 2], [time, 2], [date, 2], [f.crc, 4],
+          [big ? BIG : f.size, 4], [big ? BIG : f.size, 4], [f.name.length, 2], [extra.length, 2], [0, 2], [0, 2], [0, 2], [0, 4],
+          [Math.min(f.offset, BIG), 4]], new Uint8Array([...f.name, ...extra])));
+      }
+      const size = at - start, count = done.length;
+      if (count >= 0xffff || start >= BIG || size >= BIG) {
+        const end64 = at;
+        await put(pack([[0x06064b50, 4], [44, 8], [45, 2], [45, 2], [0, 4], [0, 4], [count, 8], [count, 8], [size, 8], [start, 8]]));
+        await put(pack([[0x07064b50, 4], [0, 4], [end64, 8], [1, 4]]));
+      }
+      await put(pack([[0x06054b50, 4], [0, 2], [0, 2], [Math.min(count, 0xffff), 2], [Math.min(count, 0xffff), 2],
+        [Math.min(size, BIG), 4], [Math.min(start, BIG), 4], [0, 2]]));
+    }
+  };
+}
+
+// a normal browser download that we feed ourselves
+async function openDownload(name){
+  const cant = () => new Error('this browser can’t do one zip. use chrome or edge, or save into a folder');
+  if (!navigator.serviceWorker) throw cant();
+  await navigator.serviceWorker.register('sw.js');
+  const reg = await navigator.serviceWorker.ready;
+  const { readable, writable } = new TransformStream();
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2);
+  const channel = new MessageChannel();
+  let started; const began = new Promise(ok => started = ok);
+  const ready = new Promise(ok => channel.port1.onmessage = e => e.data === 'ready' ? ok() : started());
+  try { reg.active.postMessage({ id, name, stream: readable }, [readable, channel.port2]) } catch { throw cant() }
+  await ready;
+  const frame = document.createElement('iframe');
+  frame.hidden = true; frame.src = 'dl/' + id; document.body.append(frame);
+  let timer;
+  await Promise.race([began, new Promise((_, no) => timer = setTimeout(() => no(new Error('the download didn’t start. refresh and try again')), 10000))]);
+  clearTimeout(timer);
+  // the worker must stay awake while we feed it
+  const ping = setInterval(() => reg.active.postMessage('ping'), 10000);
+  return { writer: writable.getWriter(), stop: () => { clearInterval(ping); setTimeout(() => frame.remove(), 60000) } };
+}
+
+async function saveZip(){
+  const files = checked(), { skipped, title } = scan;
+  if (!files.length) return;
+  let lock, tick, job;
+  abort = new AbortController();
+  $('go').disabled = true; $('pick').hidden = true; $('bar').hidden = false; $('stop').hidden = false;
+  $('list').querySelectorAll('li:not(.bad)').forEach(li => li.remove()); $('fill').style.width = '0';
+  onbeforeunload = e => e.preventDefault();
+  const name = title + '.zip';
+  try {
+    lock = await navigator.wakeLock?.request('screen').catch(() => null);
+    say('starting your download…');
+    job = await openDownload(name);
+    // if the download is cancelled or stopped, writes must not hang
+    const stopped = new Promise((_, no) => abort.signal.addEventListener('abort', () => no(abort.signal.reason), { once: true }));
+    stopped.catch(() => {});
+    job.writer.closed.catch(() => abort.abort());
+    const zip = zipper(b => Promise.race([job.writer.write(b), stopped]));
+    const total = files.reduce((s, f) => s + f.size, 0);
+    let bytes = 0, count = 0, failed = 0;
+    const start = Date.now();
+    const paint = () => {
+      $('fill').style.width = (total ? bytes / total * 100 : 0) + '%';
+      const speed = bytes / ((Date.now() - start) / 1000);
+      const left = speed > 0 ? Math.ceil((total - bytes) / speed / 60) : 0;
+      $('meta').textContent = `${fmt(bytes)} of ${fmt(total)}` + (speed > 0 && bytes < total ? ` · ${fmt(speed)}/s · ~${left} min left` : '');
+    };
+    tick = setInterval(paint, 500);
+    say(`zipping 0/${files.length}`);
+
+    for (const f of files) {
+      abort.signal.throwIfAborted();
+      const em = row(f.name, fmt(f.size) + ' …');
+      let entry, got = 0;
+      try {
+        for (let tries = 0; ; ) {
+          const ctl = new AbortController();
+          const cancel = () => ctl.abort(abort.signal.reason);
+          abort.signal.addEventListener('abort', cancel);
+          let timer; const alive = () => { clearTimeout(timer); timer = setTimeout(() => ctl.abort(), 60000) };
+          const before = got;
+          try {
+            if (!useKey) await freshToken(); alive();
+            const res = f.size === 0 ? null : await drive(`${API}/${f.id}?alt=media&supportsAllDrives=true`,
+              { headers: got ? { Range: `bytes=${got}-` } : {}, signal: ctl.signal }, f.keys);
+            entry ||= await zip.file([...f.path, f.name].join('/'), f.size);
+            let skip = got && res.status !== 206 ? got : 0;    // server sent it from the top again
+            const reader = res?.body.getReader();
+            while (reader) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              const part = value.subarray(Math.min(skip, value.length)); skip = Math.max(0, skip - value.length);
+              clearTimeout(timer);
+              if (part.length) { await entry.data(part); got += part.length; bytes += part.length }
+              alive();
+            }
+            if (got >= f.size) break;
+            throw new Error('connection cut early');
+          } catch (e) {
+            if (abort.signal.aborted || e.final) throw e;
+            if (got > before) tries = 0;
+            if (++tries > 6) throw new Error('internet kept dropping');
+            await sleep(1500 * tries);
+          } finally {
+            clearTimeout(timer); abort.signal.removeEventListener('abort', cancel);
+          }
+        }
+        if (got !== f.size) throw new Error('size didn’t match, run again');
+        await entry.end();
+        tick_(em, fmt(f.size)); count++; say(`zipping ${count}/${files.length}`);
+      } catch (e) {
+        em.textContent = abort.signal.aborted ? 'stopped' : e.message; em.parentNode.className = 'bad';
+        // a half written file would break the whole zip
+        if (abort.signal.aborted || entry) throw e;
+        failed++;
+      }
+    }
+    if (!count) throw new Error('none of these could be downloaded');
+    await zip.close();
+    await job.writer.close();
+    paint();
+    $('list').querySelectorAll('li.bad').forEach(li => $('list').prepend(li));
+    say(failed || skipped.length ? `${count} in the zip, ${failed + skipped.length} to check ↓` : `Done. ${name} is in your Downloads ✨`);
+  } catch (e) {
+    say(abort.signal.aborted ? 'Download stopped. Start again when ready.' : e.message);
+    abort.abort();
+    job?.writer.abort().catch(() => {});
+  } finally {
+    clearInterval(tick); job?.stop(); lock?.release(); onbeforeunload = null;
+    $('go').disabled = false; $('stop').hidden = true; $('relogin').hidden = true;
+  }
+}
+
+// or: pick a folder (needs its own click) and save the chosen files
 async function save(){
   const files = checked(), { skipped } = scan;
   if (!files.length) return;
@@ -685,15 +873,13 @@ async function save(){
     $('go').disabled = false; $('stop').hidden = true; $('relogin').hidden = true;
   }
 }
-$('save').onclick = save;
+$('save').onclick = saveZip;
+$('folder').onclick = save;
 $('all').onchange = e => { scan.files.forEach(f => { f.on = e.target.checked; f.box.checked = f.on }); sync() };
 $('url').oninput = () => { if (!$('go').disabled) reset() };
 $('go').onclick = run;
 $('url').onkeydown = e => { if (e.key === 'Enter' && !$('go').disabled) run() };
 $('stop').onclick = () => abort.abort();
-if (!window.showDirectoryPicker) {
-  $('note').textContent = 'This browser cannot save folders. Use Chrome on Android, or Chrome or Edge on a laptop.';
-}
 if (API_KEY) document.querySelectorAll('.steps h3')[1].textContent = 'Sign in if asked';
 </script>
 </body>
