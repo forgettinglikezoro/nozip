@@ -340,6 +340,10 @@ async function run(){
 $('go').onclick = run;
 $('url').onkeydown = e => { if (e.key === 'Enter' && !$('go').disabled) run() };
 $('stop').onclick = () => abort.abort();
+if (!window.showDirectoryPicker) {
+  $('progress').hidden = false;
+  say('heads up: open this in chrome or edge on a laptop to download');
+}
 </script>
 </body>
 </html>
