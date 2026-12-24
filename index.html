@@ -12,38 +12,87 @@
 <meta property="og:title" content="nozip · drive folders without zips">
 <meta property="og:description" content="Save a whole Google Drive folder straight to your laptop. Free.">
 <style>
-  :root{--bg:#fbfaf7;--ink:#17161a;--mute:#86838c;--line:#e7e4de;--pop:#5b4bff;--soft:#efedff;--bad:#d6336c}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font:16px/1.5 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:12vh 20px 40px}
-  main{width:100%;max-width:520px}
-  h1{font-size:clamp(56px,14vw,88px);letter-spacing:-.06em;line-height:.95;font-weight:800}
-  h1 span{color:var(--pop)}
-  .sub{color:var(--mute);margin:12px 0 32px}
-  input{width:100%;font:inherit;padding:18px 22px;border:1.5px solid var(--line);border-radius:999px;background:#fff;outline:none}
-  input:focus{border-color:var(--pop)}
-  button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:16px 26px;cursor:pointer;background:var(--pop);color:#fff;width:100%;margin-top:12px}
-  button:disabled{opacity:.4;cursor:default}
-  button.ghost{background:var(--soft);color:var(--pop)}
-  footer{margin-top:48px;color:var(--mute);font-size:14px}
-  footer h2{font-size:14px;color:var(--ink);margin:20px 0 4px}
-  footer a{color:var(--pop)}
-  [hidden]{display:none!important}
-  .status{margin-top:28px;font-weight:700}
-  .meta{color:var(--mute);font-size:14px;min-height:21px}
-  .bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden;margin:12px 0 8px}
-  .bar i{display:block;height:100%;width:0;background:var(--pop);transition:width .3s}
-  ul{list-style:none;margin-top:16px;max-height:32vh;overflow:auto}
-  li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
-  li b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  li em{font-style:normal;color:var(--mute);white-space:nowrap}
-  li.bad em{color:var(--bad);white-space:normal;text-align:right}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:#000;color:#f4f2f0;font:16px/1.5 Futura,Jost,"Century Gothic",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px;position:relative}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:22px;position:relative;z-index:2}
+.pill{background:#ffffff12;border:1px solid #ffffff14;border-radius:99px;padding:10px 20px;backdrop-filter:blur(14px);font-size:14px}
+.mid{display:flex;gap:36px}
+.cta{background:#fff;color:#000}
+.hero{position:relative;min-height:500px;padding-top:44px}
+h1{font-size:clamp(78px,14vw,160px);font-weight:500;letter-spacing:-.04em;line-height:.82;position:relative;z-index:1}
+h1 span{display:block;width:max-content}
+h1 span:nth-child(2){margin-left:auto;margin-right:2%}
+h1 span:nth-child(3){margin-left:16%}
+.lede{position:absolute;left:24px;top:250px;width:190px;color:#c9c6c4;font-size:15px;z-index:1}
+.stat{position:absolute;z-index:1;font-size:32px;line-height:1.1;text-align:center}
+.stat small{display:block;font-size:12px;color:#b9b6b4}
+.s1{right:8%;top:30px}.s2{left:4%;top:385px}.s3{right:10%;top:390px}
+.blob{position:absolute;z-index:0;pointer-events:none;animation:float 11s ease-in-out infinite alternate}
+.b1{width:560px;left:22%;top:-90px}
+.b2{width:250px;right:-130px;top:250px;animation-delay:-4s}
+.b3{width:720px;left:50%;margin-left:-360px;top:420px;animation-delay:-7s}
+@keyframes float{to{transform:translate(14px,-22px) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.blob{animation:none}html{scroll-behavior:auto}}
+#app{position:relative;z-index:1;max-width:580px;margin:6px auto 0;text-align:center;scroll-margin-top:40px;min-height:300px}
+input{width:100%;font:inherit;color:#fff;text-align:center;padding:19px 24px;border:1px solid #ffffff26;border-radius:99px;background:#0009;backdrop-filter:blur(18px);outline:none}
+input:focus{border-color:#ff9a6b}
+button{font:inherit;border:0;border-radius:99px;padding:16px 34px;cursor:pointer;background:linear-gradient(100deg,#ff7a45,#ffd2bd);color:#190a04;margin-top:14px}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+button.ghost{background:#000;color:#fff;border:1px solid #ff8f5e}
+[hidden]{display:none!important}
+#progress{margin-top:24px;text-align:left;background:#0d0d0fe6;border:1px solid #ffffff17;border-radius:24px;padding:22px}
+.status{font-size:18px}
+.meta{color:#a5a2a0;font-size:14px;min-height:21px}
+.bar{height:8px;background:#ffffff17;border-radius:9px;overflow:hidden;margin:12px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5b6bff,#ff7a45);transition:width .3s}
+ul{list-style:none;margin-top:12px;max-height:32vh;overflow:auto}
+li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #ffffff17;font-size:14px}
+li b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li em{font-style:normal;color:#a5a2a0;white-space:nowrap}
+li.bad em{color:#ff7a9c;white-space:normal;text-align:right}
+h2{font-weight:500;font-size:32px;text-align:center;margin:150px 0 40px;position:relative;scroll-margin-top:40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
+.card{background:radial-gradient(120% 90% at 0 40%,#1c1c48,#121214 65%);border:1px solid #ffffff0f;border-radius:22px;padding:26px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.card:nth-child(2){background:radial-gradient(120% 90% at 100% 100%,#4a2210,#121214 65%)}
+.card h3{font-weight:500;font-size:22px;line-height:1.25}
+.card p,.note{color:#b9b6b4;font-size:14px}
+.note{max-width:520px;margin:70px auto 0;text-align:center;position:relative}
+footer{display:flex;justify-content:center;gap:28px;padding:50px 0 36px;font-size:14px;color:#b9b6b4;position:relative}
+@media(max-width:760px){
+.mid{display:none}
+.hero{min-height:0;padding-top:60px}
+h1{font-size:25vw}
+.lede{position:relative;left:0;top:0;margin-top:30px;width:auto;max-width:260px}
+.stat{display:none}
+.b1{width:420px;left:0;top:-40px}.b3{width:520px;margin-left:-260px}
+.cards{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<main>
-  <h1>nozip<span>.</span></h1>
-  <p class="sub">drive folder → your laptop. no zips. no 2gb drama. nothing saved by us.</p>
+<div class="wrap">
+  <nav>
+    <a class="pill" href="./">nozip.</a>
+    <div class="pill mid"><a href="#how">how it works</a><a href="privacy.html">privacy</a><a href="https://github.com/forgettinglikezoro/nozip">code</a></div>
+    <a class="pill cta" href="#app">get started</a>
+  </nav>
 
+  <div class="hero">
+    <svg class="blob b1" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".3" stop-color="#ff4d2e"/><stop offset=".55" stop-color="#1a1030"/><stop offset=".8" stop-color="#5b6bff"/><stop offset="1" stop-color="#bfe4ff"/></linearGradient><clipPath id="c1"><path d="M120 40C200 0 250 90 320 105S390 210 320 250 250 380 160 360 130 250 70 200 40 80 120 40Z"/></clipPath><filter id="f1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="11"/></filter></defs><path d="M120 40C200 0 250 90 320 105S390 210 320 250 250 380 160 360 130 250 70 200 40 80 120 40Z" fill="#07060a" fill-opacity=".55"/><g clip-path="url(#c1)"><path d="M120 40C200 0 250 90 320 105S390 210 320 250 250 380 160 360 130 250 70 200 40 80 120 40Z" fill="none" stroke="url(#g1)" stroke-width="46" filter="url(#f1)"/><path d="M110 90C190 130 170 210 280 215" fill="none" stroke="#ff7a3c" stroke-opacity=".55" stroke-width="16" stroke-linecap="round" filter="url(#f1)"/></g><path d="M120 40C200 0 250 90 320 105S390 210 320 250 250 380 160 360 130 250 70 200 40 80 120 40Z" fill="none" stroke="url(#g1)" stroke-width="1.6"/></svg>
+    <svg class="blob b2" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".3" stop-color="#ff4d2e"/><stop offset=".55" stop-color="#1a1030"/><stop offset=".8" stop-color="#5b6bff"/><stop offset="1" stop-color="#bfe4ff"/></linearGradient><clipPath id="c2"><path d="M230 30C330 30 390 130 350 210S300 370 190 360 30 310 60 220 130 30 230 30Z"/></clipPath><filter id="f2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="11"/></filter></defs><path d="M230 30C330 30 390 130 350 210S300 370 190 360 30 310 60 220 130 30 230 30Z" fill="#07060a" fill-opacity=".55"/><g clip-path="url(#c2)"><path d="M230 30C330 30 390 130 350 210S300 370 190 360 30 310 60 220 130 30 230 30Z" fill="none" stroke="url(#g2)" stroke-width="46" filter="url(#f2)"/><path d="M110 90C190 130 170 210 280 215" fill="none" stroke="#ff7a3c" stroke-opacity=".55" stroke-width="16" stroke-linecap="round" filter="url(#f2)"/></g><path d="M230 30C330 30 390 130 350 210S300 370 190 360 30 310 60 220 130 30 230 30Z" fill="none" stroke="url(#g2)" stroke-width="1.6"/></svg>
+    <h1><span>skip</span> <span>the</span> <span>zips</span></h1>
+    <p class="lede">your drive folder, saved straight to your laptop with its subfolders intact.</p>
+    <p class="stat s1">0<small>zips to unpack</small></p>
+    <p class="stat s2">no 2gb<small>split archives</small></p>
+    <p class="stat s3">read-only<small>drive access</small></p>
+  </div>
+
+  <svg class="blob b3" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".3" stop-color="#ff4d2e"/><stop offset=".55" stop-color="#1a1030"/><stop offset=".8" stop-color="#5b6bff"/><stop offset="1" stop-color="#bfe4ff"/></linearGradient><clipPath id="c3"><path d="M150 55C230 35 345 100 368 180S300 350 210 355 110 285 60 235 40 160 75 125 100 68 150 55Z"/></clipPath><filter id="f3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="11"/></filter></defs><path d="M150 55C230 35 345 100 368 180S300 350 210 355 110 285 60 235 40 160 75 125 100 68 150 55Z" fill="#07060a" fill-opacity=".55"/><g clip-path="url(#c3)"><path d="M150 55C230 35 345 100 368 180S300 350 210 355 110 285 60 235 40 160 75 125 100 68 150 55Z" fill="none" stroke="url(#g3)" stroke-width="46" filter="url(#f3)"/><path d="M110 90C190 130 170 210 280 215" fill="none" stroke="#ff7a3c" stroke-opacity=".55" stroke-width="16" stroke-linecap="round" filter="url(#f3)"/></g><path d="M150 55C230 35 345 100 368 180S300 350 210 355 110 285 60 235 40 160 75 125 100 68 150 55Z" fill="none" stroke="url(#g3)" stroke-width="1.6"/></svg>
   <section id="app">
     <input id="url" placeholder="paste the drive link" aria-label="google drive link" autocomplete="off">
     <button id="go">choose folder &amp; download</button>
@@ -57,14 +106,15 @@
     </div>
   </section>
 
-  <footer>
-    <h2>how to use</h2>
-    <p>1. paste a drive folder or file link<br>2. sign in with the google account that can open it<br>3. pick where to save. keep the tab open until it’s done</p>
-    <h2>good to know</h2>
-    <p>works in chrome or edge on a laptop. google will say the app isn’t verified: click “advanced”, then continue, only if you trust whoever sent you here.</p>
-    <p style="margin-top:20px"><a href="privacy.html">privacy</a> · <a href="terms.html">terms</a> · <a href="https://github.com/forgettinglikezoro/nozip">code</a></p>
-  </footer>
-</main>
+  <h2 id="how">how it works</h2>
+  <div class="cards">
+    <div class="card"><h3>paste the link</h3><p>a drive folder or a single file that your google account can open.</p></div>
+    <div class="card"><h3>sign in with google</h3><p>nozip can read, never edit or delete. we don’t store your files or your login.</p></div>
+    <div class="card"><h3>pick a folder</h3><p>keep the tab open. finished files are skipped if you run it again.</p></div>
+  </div>
+  <p class="note">works in chrome or edge on a laptop. google will say the app isn’t verified: click “advanced”, then continue, only if you trust whoever sent you here.</p>
+  <footer><a href="privacy.html">privacy</a><a href="terms.html">terms</a><a href="https://github.com/forgettinglikezoro/nozip">code</a></footer>
+</div>
 
 <script src="https://accounts.google.com/gsi/client" async></script>
 <script>
