@@ -2,7 +2,7 @@
 
 Download a whole Google Drive folder straight to your laptop. No zips, no 2GB splits.
 
-**Use it:** https://nozip.netlify.app
+**Use it:** https://onezip.netlify.app
 
 ## How to
 1. Paste a Drive folder or file link.
@@ -21,4 +21,4 @@ Download a whole Google Drive folder straight to your laptop. No zips, no 2GB sp
 - If the owner disabled downloads, nozip can't get around it
 - Google will show an "unverified app" warning
 
-Everything runs in your browser. See [privacy](https://nozip.netlify.app/privacy.html).
+Everything runs in your browser. See [privacy](https://onezip.netlify.app/privacy.html).
