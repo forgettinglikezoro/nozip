@@ -1,6 +1,6 @@
-# one zip.
+<p align="center"><img src="logo.svg" alt="one zip · skip the 2GB queue" width="100%"></p>
 
-Download a whole Google Drive folder straight to your laptop. No zips, no 2GB splits.
+Download a whole Google Drive folder straight to your laptop. One zip, no 2GB parts.
 
 **Use it:** https://onezip.netlify.app
 
