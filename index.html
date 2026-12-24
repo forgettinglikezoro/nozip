@@ -79,6 +79,15 @@ details p{padding:0 24px 24px}
 .end h2{margin-bottom:24px}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:32px 0;font-size:14px;line-height:20px;color:#9b9b9b}
 footer div{display:flex;gap:24px}
+.logo{font-weight:700;letter-spacing:-.02em}
+.o{display:inline-block;width:.64em;height:.64em;vertical-align:baseline;margin:0 .03em -.04em}
+footer .logo{color:#fff;font-size:16px}
+#loader{position:fixed;inset:0;z-index:20;background:#000;display:flex;align-items:center;justify-content:center;animation:out .5s 3.5s forwards}
+#loader .o{width:96px;height:96px;margin:0;animation:spin 1.2s cubic-bezier(.22,1,.36,1) infinite}
+#loader.done{animation:out .5s forwards}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#loader .o{animation:none}}
 @media(max-width:720px){
 nav{width:calc(100% - 32px);justify-content:space-between;gap:16px}
 nav .links{display:none}
@@ -97,9 +106,10 @@ section.block{padding:64px 0}
 </style>
 </head>
 <body>
+<div id="loader" aria-hidden="true"><svg class="o" viewBox="-36 -36 472 472" aria-hidden="true"><defs><linearGradient id="n3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="400"><stop offset="0" stop-color="#ffb347"/><stop offset=".35" stop-color="#ff4d2e"/><stop offset=".75" stop-color="#5b6bff"/><stop offset="1" stop-color="#bfe4ff"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 200 200" to="360 200 200" dur="3s" repeatCount="indefinite"/></linearGradient></defs><path d="M205 14C300 8 386 80 388 185S330 385 210 388 20 318 14 215 110 20 205 14Z" fill="none" stroke="url(#n3)" stroke-width="72"/></svg></div>
 <a class="skip" href="#url">Skip to download</a>
 <nav aria-label="Main">
-  <a href="./"><b>nozip</b></a>
+  <a href="./" aria-label="nozip home"><b class="logo">n<svg class="o" viewBox="-36 -36 472 472" aria-hidden="true"><defs><linearGradient id="n1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="400"><stop offset="0" stop-color="#ffb347"/><stop offset=".35" stop-color="#ff4d2e"/><stop offset=".75" stop-color="#5b6bff"/><stop offset="1" stop-color="#bfe4ff"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 200 200" to="360 200 200" dur="3s" repeatCount="indefinite"/></linearGradient></defs><path d="M205 14C300 8 386 80 388 185S330 385 210 388 20 318 14 215 110 20 205 14Z" fill="none" stroke="url(#n1)" stroke-width="72"/></svg>zip</b></a>
   <div class="links"><a href="#how">How it works</a><a href="#faq">Questions</a></div>
   <a class="btn" href="#url">Download folder</a>
 </nav>
@@ -152,10 +162,12 @@ section.block{padding:64px 0}
     <a class="btn" href="#url" style="padding:8px 24px">Download folder</a>
   </section>
 
-  <footer><span>nozip</span><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/forgettinglikezoro/nozip">Code</a></div></footer>
+  <footer><span class="logo" role="img" aria-label="nozip">n<svg class="o" viewBox="-36 -36 472 472" aria-hidden="true"><defs><linearGradient id="n2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="400"><stop offset="0" stop-color="#ffb347"/><stop offset=".35" stop-color="#ff4d2e"/><stop offset=".75" stop-color="#5b6bff"/><stop offset="1" stop-color="#bfe4ff"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 200 200" to="360 200 200" dur="3s" repeatCount="indefinite"/></linearGradient></defs><path d="M205 14C300 8 386 80 388 185S330 385 210 388 20 318 14 215 110 20 205 14Z" fill="none" stroke="url(#n2)" stroke-width="72"/></svg>zip</span><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/forgettinglikezoro/nozip">Code</a></div></footer>
 </main>
 
 <script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg.o').forEach(s => s.pauseAnimations());
+addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('done'), 900));
 (() => {
   const p = document.querySelector('.tagline');
   p.innerHTML = p.textContent.split(' ').map(w => '<span>' + w + '</span>').join(' ');
