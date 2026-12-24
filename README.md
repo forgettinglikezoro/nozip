@@ -1,4 +1,4 @@
-# nozip.
+# one zip.
 
 Download a whole Google Drive folder straight to your laptop. No zips, no 2GB splits.
 
@@ -18,7 +18,7 @@ Download a whole Google Drive folder straight to your laptop. No zips, no 2GB sp
 ## Good to know
 - Works in Chrome or Edge on a laptop, or Chrome on Android. Not on iPhone
 - Google Docs, Sheets and Slides are skipped
-- If the owner disabled downloads, nozip can't get around it
+- If the owner disabled downloads, one zip can't get around it
 - Google will show an "unverified app" warning
 
 Everything runs in your browser. See [privacy](https://onezip.netlify.app/privacy.html).
